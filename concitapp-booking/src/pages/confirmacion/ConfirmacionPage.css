@@ -1,0 +1,117 @@
+/* Contenedor principal de la página de confirmación */
+.confirmacion-reserva {
+    max-width: 750px;
+    margin: 50px auto;
+    padding: 20px;
+    color: #3F3A32;
+}
+
+/* Encabezado de confirmación */
+.encabezado-confirmacion {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+/* Símbolo de confirmación */
+.icono-confirmacion {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 20px;
+    border: 3px solid #394538;
+    border-radius: 50%;
+    color: #394538;
+    font-size: 35px;
+    font-weight: bold;
+}
+
+/* Título principal */
+.encabezado-confirmacion h2 {
+    color: #394538;
+    margin-bottom: 12px;
+}
+
+/* Mensaje de agradecimiento */
+.encabezado-confirmacion p {
+    color: #6B503B;
+    font-size: 18px;
+}
+
+/* Tarjeta que contiene toda la información */
+.tarjeta-confirmacion {
+    background-color: #F7F0E5;
+    border: 1px solid #D8C4A9;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(63, 45, 32, 0.08);
+}
+
+/* Secciones de información */
+.seccion-confirmacion {
+    padding: 25px 30px;
+}
+
+/* Separación entre las secciones */
+.seccion-confirmacion+.seccion-confirmacion {
+    border-top: 1px solid #D8C4A9;
+}
+
+/* Sección de detalles de la cita */
+.cita-confirmada {
+    border-left: 5px solid #702B2D;
+}
+
+/* Sección de datos del cliente */
+.datos-confirmados {
+    border-left: 5px solid #394538;
+}
+
+/* Sección de comentarios */
+.comentarios-confirmados {
+    border-left: 5px solid #702B2D;
+}
+
+/* Títulos de las secciones */
+.seccion-confirmacion h3 {
+    color: #394538;
+    margin-bottom: 20px;
+    font-size: 21px;
+}
+
+/* Datos de cada sección */
+.seccion-confirmacion p {
+    margin: 12px 0;
+    line-height: 1.6;
+}
+
+/* Destacamos las etiquetas */
+.seccion-confirmacion strong {
+    color: #394538;
+}
+
+/* Adaptación a pantallas pequeñas */
+@media (max-width: 600px) {
+
+    .confirmacion-reserva {
+        margin: 25px auto;
+        padding: 15px;
+    }
+
+    .encabezado-confirmacion h2 {
+        font-size: 24px;
+    }
+
+    .encabezado-confirmacion p {
+        font-size: 16px;
+    }
+
+    .seccion-confirmacion {
+        padding: 20px;
+    }
+
+    .seccion-confirmacion h3 {
+        font-size: 19px;
+    }
+}

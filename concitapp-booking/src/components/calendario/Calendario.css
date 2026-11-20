@@ -1,0 +1,96 @@
+/* Contenedor principal del calendario */
+.calendario {
+    width: 100%;
+    max-width: 420px;
+    margin: 30px auto;
+    color: #3F3A32;
+}
+
+/* Cuadrícula de los días de la semana y del mes */
+.dias-semana,
+.dias-calendario {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    text-align: center;
+}
+
+/* Nombres de los días de la semana */
+.dias-semana {
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+/* Cada casilla del calendario */
+.dias-calendario {
+    row-gap: 10px;
+}
+
+/* Botones de los días */
+.dia-calendario {
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+/* Días con disponibilidad */
+.dia-disponible {
+    background-color: #E8DED0;
+    color: #3F3A32;
+    cursor: pointer;
+}
+
+/* Efecto al pasar el ratón por un día disponible */
+.dia-disponible:hover {
+    background-color: #B98B68;
+    color: white;
+}
+
+/* Días completos o no disponibles */
+.dia-completo {
+    background-color: #E5E0D8;
+    color: #AAA39A;
+    cursor: not-allowed;
+}
+
+/* Día seleccionado */
+.dia-seleccionado {
+    background-color: #702B2D;
+    color: white;
+}
+
+
+/* Barra superior con el mes y las flechas */
+.navegacion-calendario {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+/* Nombre del mes */
+.navegacion-calendario h3 {
+    margin: 0;
+    text-transform: capitalize;
+    font-size: 20px;
+}
+
+/* Botones para cambiar de mes */
+.navegacion-calendario button {
+    width: 35px;
+    height: 35px;
+    border: none;
+    border-radius: 8px;
+    background-color: #E8DED0;
+    color: #3F3A32;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+/* Efecto al pasar el ratón por las flechas */
+.navegacion-calendario button:hover {
+    background-color: #B98B68;
+    color: white;
+}

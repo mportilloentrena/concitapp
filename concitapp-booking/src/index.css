@@ -1,0 +1,13 @@
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #F7F0E5;
+  color: #3F3A32;
+  min-height: 100vh;
+}

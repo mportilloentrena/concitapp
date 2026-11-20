@@ -1,0 +1,181 @@
+/* Contenedor principal de la página */
+.datos-cliente {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: #F7F0E5;
+    border-radius: 12px;
+    color: #3F3A32;
+}
+
+/* Organización del resumen y del formulario en dos columnas */
+.contenido-datos-cliente {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 60px;
+    align-items: start;
+}
+
+/* Columna izquierda: resumen */
+.columna-resumen {
+    min-width: 0;
+}
+
+/* Tarjeta del resumen de la reserva */
+.resumen-cita {
+    padding: 30px;
+    background-color: #E8DED0;
+    border-left: 5px solid #702B2D;
+    border-radius: 10px;
+    box-sizing: border-box;
+}
+
+/* Título del resumen */
+.resumen-cita h3 {
+    color: #394538;
+    font-size: 22px;
+    margin-top: 0;
+    margin-bottom: 25px;
+}
+
+/* Información de la reserva */
+.resumen-cita p {
+    margin: 18px 0;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+/* Botón para cambiar fecha u hora */
+.boton-volver-fecha {
+    margin-top: 25px;
+    padding: 12px 20px;
+    background-color: #394538;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+/* Efecto al pasar el ratón */
+.boton-volver-fecha:hover {
+    background-color: #702B2D;
+}
+
+/* Columna derecha: formulario */
+.columna-formulario {
+    min-width: 0;
+}
+
+/* Título y descripción */
+.datos-cliente h2 {
+    color: #394538;
+    margin-bottom: 10px;
+}
+
+.columna-formulario>p {
+    margin-bottom: 30px;
+}
+
+/* Organización de los campos */
+.formulario-cliente {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Etiquetas de los campos */
+.formulario-cliente label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-weight: 600;
+}
+
+/* Campos de texto */
+.formulario-cliente input,
+.formulario-cliente select,
+.formulario-cliente textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #B98B68;
+    border-radius: 6px;
+    background-color: white;
+    color: #3F3A32;
+    font: inherit;
+    box-sizing: border-box;
+}
+
+/* Campo de teléfono */
+.campo-telefono {
+    display: flex;
+    gap: 10px;
+}
+
+.campo-telefono select {
+    width: 100px;
+}
+
+.campo-telefono input {
+    flex: 1;
+}
+
+/* Área de comentarios */
+.formulario-cliente textarea {
+    resize: vertical;
+}
+
+/* Botón para confirmar la reserva */
+.boton-confirmar {
+    align-self: flex-start;
+    margin-top: 15px;
+    padding: 12px 30px;
+    background-color: #702B2D;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+/* Efecto al pasar el ratón */
+.boton-confirmar:hover {
+    background-color: #394538;
+}
+
+/* Campos de fecha de nacimiento */
+.fecha-nacimiento {
+    display: grid;
+    grid-template-columns: 0.7fr 1.5fr 1fr;
+    gap: 10px;
+}
+
+/* Ajuste del campo numérico del día */
+.fecha-nacimiento input {
+    min-width: 0;
+}
+
+/* Ajuste de los desplegables */
+.fecha-nacimiento select {
+    min-width: 0;
+}
+
+/* Adaptación a pantallas pequeñas */
+@media (max-width: 750px) {
+
+    .datos-cliente {
+        margin: 20px;
+        padding: 20px;
+    }
+
+    .contenido-datos-cliente {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .resumen-cita {
+        padding: 25px;
+    }
+}
