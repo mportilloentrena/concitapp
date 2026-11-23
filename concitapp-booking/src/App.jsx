@@ -9,9 +9,9 @@ import { useState, useEffect } from 'react'
 import negocio from './negocio'
 
 /* Importamos las páginas */
-import InicioPage from './pages/InicioPage'
-import ServiciosPage from './pages/ServiciosPage'
-import FechaPage from './pages/FechaPage'
+import InicioPage from "./pages/inicio/InicioPage";
+import ServiciosPage from './pages/servicios/ServiciosPage'
+import FechaPage from './pages/fecha/FechaPage'
 import DatosClientePage from './pages/datos-cliente/DatosClientePage'
 import ConfirmacionPage from './pages/confirmacion/ConfirmacionPage'
 

@@ -1,6 +1,6 @@
 
-import Calendario from '../components/calendario/Calendario'
-import Horarios from '../components/horarios/Horarios'
+import Calendario from '../../components/calendario/Calendario'
+import Horarios from '../../components/horarios/Horarios'
 import './FechaPage.css'
 
 function FechaPage({
