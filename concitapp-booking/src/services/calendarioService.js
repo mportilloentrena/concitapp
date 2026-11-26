@@ -1,42 +1,43 @@
 
-/* Disponibilidad ficticia de los días del calendario */
-const disponibilidadDias = {
-    '2026-11-20': true,
-    '2026-11-21': true,
-    '2026-11-22': false,
-    '2026-11-24': true,
-    '2026-11-25': false,
-    '2026-11-27': true,
-    '2026-11-28': true,
-    '2026-11-30': true
-}
+/* Importamos la URL base de la API */
+import { API_URL } from './api'
 
-/* Horarios ficticios disponibles para cada día */
-const disponibilidadHoras = {
-    '2026-11-20': [
-        { hora: '09:00', plazasDisponibles: 2 },
-        { hora: '10:00', plazasDisponibles: 4 },
-        { hora: '11:00', plazasDisponibles: 1 },
-        { hora: '12:00', plazasDisponibles: 3 }
-    ],
+/* Primera consulta: obtener los días disponibles del backend */
+export const obtenerDiasDisponibles = async () => {
 
-    '2026-11-21': [
-        { hora: '10:00', plazasDisponibles: 2 },
-        { hora: '11:00', plazasDisponibles: 3 },
-        { hora: '12:00', plazasDisponibles: 1 }
-    ]
-}
+    /* Realizamos una petición GET al endpoint de fechas disponibles */
+    const respuesta = await fetch(`${API_URL}/fechas-disponibles`)
 
-/* Primera consulta: obtener los días disponibles de un mes */
-export const obtenerDiasDisponibles = (mes) => {
+    /* Comprobamos si la petición se ha realizado correctamente */
+    if (!respuesta.ok) {
+        throw new Error('Error al obtener las fechas disponibles')
+    }
+
+    /* Convertimos la respuesta del backend a formato JSON */
+    const datos = await respuesta.json()
+
+    /* Convertimos la lista de fechas en un objeto para el calendario */
     return Object.fromEntries(
-        Object.entries(disponibilidadDias).filter(([fecha]) => {
-            return fecha.startsWith(mes)
-        })
+        datos.fechasDisponibles.map((fecha) => [fecha, true])
     )
 }
 
-/* Segunda consulta: obtener los horarios de una fecha */
-export const obtenerHorariosDisponibles = (fecha) => {
-    return disponibilidadHoras[fecha] || []
+/* Segunda consulta: obtener los horarios disponibles de una fecha */
+export const obtenerHorariosDisponibles = async (fecha) => {
+
+    /* Realizamos una petición GET enviando la fecha seleccionada */
+    const respuesta = await fetch(
+        `${API_URL}/horas-disponibles?fecha=${fecha}`
+    )
+
+    /* Comprobamos si la petición se ha realizado correctamente */
+    if (!respuesta.ok) {
+        throw new Error('Error al obtener los horarios disponibles')
+    }
+
+    /* Convertimos la respuesta del backend a formato JSON */
+    const datos = await respuesta.json()
+
+    /* Devolvemos la lista de horarios disponibles */
+    return datos.horasDisponibles
 }

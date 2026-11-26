@@ -30,15 +30,15 @@ function Horarios({
                 {horariosDisponibles.map((horario) => (
 
                     <button
-                        key={horario.hora}
+                        key={horario}
                         className={
-                            horaSeleccionada === horario.hora
+                            horaSeleccionada === horario
                                 ? 'hora-seleccionada'
                                 : ''
                         }
-                        onClick={() => setHoraSeleccionada(horario.hora)}
+                        onClick={() => setHoraSeleccionada(horario)}
                     >
-                        {horario.hora}
+                        {horario.substring(0, 5)}
                     </button>
 
                 ))}

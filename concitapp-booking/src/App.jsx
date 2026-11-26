@@ -5,6 +5,9 @@ import './App.css'
 /* Importamos las herramientas de React que necesitamos */
 import { useState, useEffect } from 'react'
 
+/* Importamos las herramientas de React Router */
+import { Link, Routes, Route, useNavigate, useLocation } from 'react-router-dom'
+
 /* Importamos los datos de configuración del negocio */
 import negocio from './negocio'
 
@@ -14,7 +17,6 @@ import ServiciosPage from './pages/servicios/ServiciosPage'
 import FechaPage from './pages/fecha/FechaPage'
 import DatosClientePage from './pages/datos-cliente/DatosClientePage'
 import ConfirmacionPage from './pages/confirmacion/ConfirmacionPage'
-
 
 /* Importamos las funciones que proporcionan los datos */
 import { obtenerServicios } from './services/serviciosService'
@@ -28,8 +30,11 @@ import {
 
 function App() {
 
-  /* Controla qué pantalla está viendo el cliente */
-  const [pantalla, setPantalla] = useState('inicio')
+  /* Herramienta para navegar entre las páginas */
+  const navigate = useNavigate()
+
+  /* Obtenemos la dirección actual del navegador */
+  const location = useLocation()
 
   /* Guarda los datos del cliente cuando confirma la reserva */
   const [datosCliente, setDatosCliente] = useState(null)
@@ -56,19 +61,35 @@ function App() {
   /* Cargamos los servicios y los días disponibles al iniciar la aplicación */
   useEffect(() => {
 
-    const datos = obtenerServicios()
-    setServicios(datos)
+    /* Consultamos los servicios al backend */
+    obtenerServicios()
+      .then((datos) => {
 
-    /* Obtenemos el año y el mes actuales */
-    const hoy = new Date()
+        /* Guardamos los servicios recibidos */
+        setServicios(datos)
 
-    const mesActual = `${hoy.getFullYear()}-${String(
-      hoy.getMonth() + 1
-    ).padStart(2, '0')}`
+      })
+      .catch((error) => {
 
-    /* Cargamos los días disponibles del mes actual */
-    const datosDias = obtenerDiasDisponibles(mesActual)
-    setDiasDisponibles(datosDias)
+        /* Mostramos el error si falla la consulta */
+        console.error('Error al cargar los servicios:', error)
+
+      })
+
+    /* Consultamos los días disponibles al backend */
+    obtenerDiasDisponibles()
+      .then((datosDias) => {
+
+        /* Guardamos las fechas recibidas */
+        setDiasDisponibles(datosDias)
+
+      })
+      .catch((error) => {
+
+        /* Mostramos el error si falla la consulta */
+        console.error('Error al cargar los días disponibles:', error)
+
+      })
 
   }, [])
 
@@ -93,9 +114,24 @@ function App() {
     ].join('-')
 
     /* Consultamos los horarios disponibles para esa fecha */
-    const horarios = obtenerHorariosDisponibles(fechaTexto)
+    obtenerHorariosDisponibles(fechaTexto)
+      .then((horarios) => {
 
-    setHorariosDisponibles(horarios)
+        /* Guardamos los horarios recibidos */
+        setHorariosDisponibles(horarios)
+
+        /* Comprobamos qué horarios llegan desde el backend */
+        console.log('Horarios recibidos:', horarios)
+        console.log('Tipo de los horarios:', typeof horarios[0])
+
+      })
+      .catch((error) => {
+
+        /* Mostramos el error si falla la consulta */
+        console.error('Error al cargar los horarios disponibles:', error)
+        setHorariosDisponibles([])
+
+      })
 
   }, [fechaSeleccionada])
 
@@ -113,78 +149,106 @@ function App() {
           <p>{negocio.subtitulo}</p>
         </div>
 
+        {/* Menú principal de navegación */}
         <nav className="menu-principal">
-          <a href="#inicio">HOME</a>
-          <a href="#servicios">SERVICIOS</a>
+
+          {/* Enlace a la página de inicio */}
+          <Link to="/">HOME</Link>
+
+          {/* Enlace a la selección de servicios */}
+          <Link to="/servicios">SERVICIOS</Link>
+
+          {/* Enlaces a las secciones de contacto y ubicación */}
           <a href="#contacto">CONTACTO</a>
           <a href="#ubicacion">UBICACIÓN</a>
+
         </nav>
 
       </header>
 
 
-      {/* CONTENIDO DE LA PANTALLA SELECCIONADA */}
-      <main className={`pantalla-${pantalla}`}>
+      {/* CONTENIDO DE LAS PÁGINAS SEGÚN LA RUTA ACTUAL */}
+      <main className={`pantalla-${location.pathname === '/' ? 'inicio' : location.pathname.slice(1)}`}>
 
-        {/* PANTALLA 1: portada del negocio */}
-        {pantalla === 'inicio' && (
-          <InicioPage irA={setPantalla} />
-        )}
+        {/* Definimos las rutas de las diferentes páginas */}
+        <Routes>
 
-
-        {/* PANTALLA 2: selección del servicio */}
-        {pantalla === 'servicios' && (
-          <ServiciosPage
-            servicios={servicios}
-            seleccionarServicio={(servicio) => {
-              setServicioSeleccionado(servicio)
-              setFechaSeleccionada(null)
-              setPantalla('fecha')
-            }}
+          {/* PÁGINA 1: portada del negocio */}
+          <Route
+            path="/"
+            element={
+              <InicioPage irA={() => navigate('/servicios')} />
+            }
           />
-        )}
 
-
-        {/* PANTALLA 3: selección de fecha y hora */}
-        {pantalla === 'fecha' && (
-          <FechaPage
-            diasDisponibles={diasDisponibles}
-            fechaSeleccionada={fechaSeleccionada}
-            setFechaSeleccionada={setFechaSeleccionada}
-            horariosDisponibles={horariosDisponibles}
-            horaSeleccionada={horaSeleccionada}
-            setHoraSeleccionada={setHoraSeleccionada}
-            irA={setPantalla}
-            alCambiarMes={() => {
-              setFechaSeleccionada(null)
-              setHoraSeleccionada(null)
-            }}
+          {/* PÁGINA 2: selección del servicio */}
+          <Route
+            path="/servicios"
+            element={
+              <ServiciosPage
+                servicios={servicios}
+                seleccionarServicio={(servicio) => {
+                  setServicioSeleccionado(servicio)
+                  setFechaSeleccionada(null)
+                  navigate('/fecha')
+                }}
+              />
+            }
           />
-        )}
 
-        {/* PANTALLA 4: datos del cliente */}
-        {pantalla === 'datos' && (
-          <DatosClientePage
-            fechaSeleccionada={fechaSeleccionada}
-            horaSeleccionada={horaSeleccionada}
-            servicioSeleccionado={servicioSeleccionado}
-            irA={setPantalla}
-            alConfirmar={(datos) => {
-              setDatosCliente(datos)
-              setPantalla('confirmacion')
-            }}
+          {/* PÁGINA 3: selección de fecha y hora */}
+          <Route
+            path="/fecha"
+            element={
+              <FechaPage
+                diasDisponibles={diasDisponibles}
+                fechaSeleccionada={fechaSeleccionada}
+                setFechaSeleccionada={setFechaSeleccionada}
+                horariosDisponibles={horariosDisponibles}
+                horaSeleccionada={horaSeleccionada}
+                setHoraSeleccionada={setHoraSeleccionada}
+                irA={(destino) => navigate(
+                  destino === 'datos' ? '/datos-cliente' : `/${destino}`
+                )}
+                alCambiarMes={() => {
+                  setFechaSeleccionada(null)
+                  setHoraSeleccionada(null)
+                }}
+              />
+            }
           />
-        )}
 
-        {/* PANTALLA 5: confirmación de la reserva */}
-        {pantalla === 'confirmacion' && (
-          <ConfirmacionPage
-            fechaSeleccionada={fechaSeleccionada}
-            horaSeleccionada={horaSeleccionada}
-            servicioSeleccionado={servicioSeleccionado}
-            datosCliente={datosCliente}
+          {/* PÁGINA 4: datos del cliente */}
+          <Route
+            path="/datos-cliente"
+            element={
+              <DatosClientePage
+                fechaSeleccionada={fechaSeleccionada}
+                horaSeleccionada={horaSeleccionada}
+                servicioSeleccionado={servicioSeleccionado}
+                irA={(destino) => navigate(`/${destino}`)}
+                alConfirmar={(datos) => {
+                  setDatosCliente(datos)
+                  navigate('/confirmacion')
+                }}
+              />
+            }
           />
-        )}
+
+          {/* PÁGINA 5: confirmación de la reserva */}
+          <Route
+            path="/confirmacion"
+            element={
+              <ConfirmacionPage
+                fechaSeleccionada={fechaSeleccionada}
+                horaSeleccionada={horaSeleccionada}
+                servicioSeleccionado={servicioSeleccionado}
+                datosCliente={datosCliente}
+              />
+            }
+          />
+
+        </Routes>
 
       </main>
 

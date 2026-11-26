@@ -1,12 +1,12 @@
 
 /* Importamos los datos de configuración del negocio */
-import negocio from '../negocio'
+import negocio from "../../negocio";
 
 /* Importamos las imágenes de la portada y redes sociales */
-import salon from '../assets/salon-concitapp.png'
-import instagram from '../assets/instagram.png'
-import pinterest from '../assets/pinterest.png'
-import tiktok from '../assets/tiktok.png'
+import salon from '../../assets/salon-concitapp.png'
+import instagram from '../../assets/instagram.png'
+import pinterest from '../../assets/pinterest.png'
+import tiktok from '../../assets/tiktok.png'
 
 
 function InicioPage({ irA }) {
