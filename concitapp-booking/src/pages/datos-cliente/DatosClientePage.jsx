@@ -1,6 +1,10 @@
 /* Importamos los estilos propios del formulario */
 import './DatosClientePage.css'
 
+/* Importamos la función para crear una cita */
+import { crearCita } from '../../services/citasService'
+
+
 /* Página donde el cliente introduce sus datos */
 function DatosClientePage({
     fechaSeleccionada,
@@ -10,8 +14,8 @@ function DatosClientePage({
     irA
 }) {
 
-    /* Función que recoge y valida los datos del formulario */
-    function handleSubmit(event) {
+    /* Función que recoge, valida y envía los datos del formulario */
+    async function handleSubmit(event) {
 
         /* Evitamos que el formulario recargue la página */
         event.preventDefault()
@@ -42,8 +46,41 @@ function DatosClientePage({
             return
         }
 
-        /* Enviamos los datos a App.jsx */
-        alConfirmar(datosCliente)
+        /* Preparamos los datos con los nombres y formatos del DTO Java */
+        const datosCita = {
+            nombre: datosCliente.nombre,
+            apellidos: datosCliente.apellidos,
+            telefono: datosCliente.telefono,
+            correoElectronico: datosCliente.email,
+            fechaNacimiento: `${anio}-${String(mes).padStart(2, '0')}-${String(dia).padStart(2, '0')}`,
+            comentarios: datosCliente.comentarios,
+            idServicio: String(servicioSeleccionado.id),
+            fecha: [
+                fechaSeleccionada.getFullYear(),
+                String(fechaSeleccionada.getMonth() + 1).padStart(2, '0'),
+                String(fechaSeleccionada.getDate()).padStart(2, '0')
+            ].join('-'),
+            hora: horaSeleccionada
+        }
+
+        /* Mostramos los datos preparados en la consola para comprobarlos */
+        console.log('Datos de la cita:', datosCita)
+        /* Intentamos enviar la cita al backend */
+        try {
+
+            /* Enviamos los datos y recibimos la respuesta */
+            const respuesta = await crearCita(datosCita)
+
+            /* Enviamos los datos del cliente y el localizador a App.jsx */
+            alConfirmar(datosCliente, respuesta.localizador)
+
+        } catch (error) {
+
+            /* Mostramos cualquier error que se produzca */
+            console.error('Error al crear la cita:', error)
+            alert('No se ha podido crear la cita. Inténtalo de nuevo.')
+
+        }
 
     }
 

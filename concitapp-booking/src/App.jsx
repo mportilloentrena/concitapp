@@ -39,6 +39,9 @@ function App() {
   /* Guarda los datos del cliente cuando confirma la reserva */
   const [datosCliente, setDatosCliente] = useState(null)
 
+  /* Guarda el localizador devuelto por el backend */
+  const [localizador, setLocalizador] = useState(null)
+
   /* Guarda los servicios disponibles del negocio */
   const [servicios, setServicios] = useState([])
 
@@ -227,8 +230,11 @@ function App() {
                 horaSeleccionada={horaSeleccionada}
                 servicioSeleccionado={servicioSeleccionado}
                 irA={(destino) => navigate(`/${destino}`)}
-                alConfirmar={(datos) => {
+
+                /* Guardamos los datos del cliente y el localizador de la cita */
+                alConfirmar={(datos, localizadorRecibido) => {
                   setDatosCliente(datos)
+                  setLocalizador(localizadorRecibido)
                   navigate('/confirmacion')
                 }}
               />
@@ -244,6 +250,7 @@ function App() {
                 horaSeleccionada={horaSeleccionada}
                 servicioSeleccionado={servicioSeleccionado}
                 datosCliente={datosCliente}
+                localizador={localizador}
               />
             }
           />

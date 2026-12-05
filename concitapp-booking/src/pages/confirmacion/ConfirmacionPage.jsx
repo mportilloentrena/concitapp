@@ -1,3 +1,4 @@
+
 /* Importamos los estilos propios de la página */
 import './ConfirmacionPage.css'
 
@@ -6,7 +7,8 @@ function ConfirmacionPage({
     fechaSeleccionada,
     horaSeleccionada,
     servicioSeleccionado,
-    datosCliente
+    datosCliente,
+    localizador
 }) {
 
     return (
@@ -44,7 +46,18 @@ function ConfirmacionPage({
                     </p>
 
                     <p>
-                        <strong>Hora:</strong> {horaSeleccionada}
+                        <strong>Hora:</strong> {horaSeleccionada.substring(0, 5)}
+                    </p>
+
+                </div>
+
+                {/* Sección del localizador de la reserva */}
+                <div className="seccion-confirmacion">
+
+                    <h3>Localizador de tu reserva</h3>
+
+                    <p>
+                        <strong>{localizador}</strong>
                     </p>
 
                 </div>
@@ -61,7 +74,7 @@ function ConfirmacionPage({
 
                     <p>
                         <strong>Teléfono:</strong>{' '}
-                        {datosCliente.prefijo} {datosCliente.telefono}
+                        {datosCliente.telefono}
                     </p>
 
                     <p>
