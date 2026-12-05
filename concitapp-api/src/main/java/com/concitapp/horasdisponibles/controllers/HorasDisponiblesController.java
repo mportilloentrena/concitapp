@@ -1,4 +1,4 @@
-package com.concitapp.fechasdisponibles.controllers;
+package com.concitapp.horasdisponibles.controllers;
 
 import java.time.LocalDate;
 import java.time.LocalTime;

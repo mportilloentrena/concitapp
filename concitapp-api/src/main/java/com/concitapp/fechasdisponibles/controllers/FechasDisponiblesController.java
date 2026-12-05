@@ -1,4 +1,4 @@
-package com.concitapp.horasdisponibles.controllers;
+package com.concitapp.fechasdisponibles.controllers;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -18,10 +18,12 @@ public class FechasDisponiblesController {
 		// Creación de la lista mock
 		List<LocalDate> lstFechasDisponibles = new ArrayList<>();
 		// Rellenar la lista
-		lstFechasDisponibles.add(LocalDate.of(2026, 11, 25));
-		lstFechasDisponibles.add(LocalDate.of(2026, 11, 27));
-		lstFechasDisponibles.add(LocalDate.of(2026, 11, 28));
-		
+		lstFechasDisponibles.add(LocalDate.now());
+		lstFechasDisponibles.add(LocalDate.now().plusDays(1));
+		lstFechasDisponibles.add(LocalDate.now().plusDays(3));
+		lstFechasDisponibles.add(LocalDate.now().plusWeeks(1));
+		lstFechasDisponibles.add(LocalDate.now().plusWeeks(1).plusDays(1));
+
 		return new GetFechasDisponiblesOutputDTO(lstFechasDisponibles);
 	}
 }
